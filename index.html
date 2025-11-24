@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biology MCQs - ZPHS Chincholi B</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            flex: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #28a745;
+            padding-bottom: 15px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .sub-header {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        /* Toggle Button Style */
+        .controls {
+            text-align: right;
+            margin-bottom: 10px;
+        }
+
+        .lang-btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+
+        .lang-btn:hover {
+            transform: scale(1.05);
+            background-color: #0056b3;
+        }
+
+        /* Section Headers */
+        .section-title {
+            background-color: #e9ecef;
+            padding: 12px;
+            border-left: 5px solid #dc3545;
+            margin-top: 25px;
+            font-weight: bold;
+            font-size: 1.2em;
+            color: #495057;
+        }
+
+        /* Accordion Styles */
+        .qa-container {
+            margin-bottom: 10px;
+            border-bottom: 1px solid #f1f1f1;
+        }
+
+        .question {
+            color: red;           /* Requested Red Strong */
+            font-weight: 900;     
+            font-size: 17px;      /* Slightly smaller for MCQs */
+            cursor: pointer;
+            padding: 15px;
+            background-color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s;
+            border-radius: 5px;
+        }
+
+        .question:hover {
+            background-color: #fff5f5;
+        }
+
+        .question::after {
+            content: '+';
+            font-size: 24px;
+            color: #888;
+            font-weight: normal;
+        }
+
+        .question.active::after {
+            content: '-';
+            color: red;
+        }
+
+        .answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            background-color: #f8f9fa;
+            padding: 0 15px;
+            border-left: 3px solid blue; 
+        }
+
+        .answer-content {
+            padding: 15px 0;
+        }
+
+        .correct-opt {
+            color: blue;          /* Requested Blue Strong */
+            font-weight: 800;     
+            font-size: 18px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .explanation {
+            background-color: #e8f5e9;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 15px;
+            color: #2e7d32;
+            border: 1px solid #c8e6c9;
+        }
+
+        .explanation strong {
+            color: #1b5e20;
+        }
+
+        /* Options list style */
+        .options-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 5px 0 0 20px;
+            font-weight: normal;
+            font-size: 14px;
+            color: #555;
+        }
+
+        /* Footer Style */
+        footer {
+            background-color: #343a40;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            margin-top: auto;
+            font-size: 16px;
+            letter-spacing: 1px;
+            border-top: 4px solid #ffc107;
+        }
+        
+        .footer-name {
+            font-weight: bold;
+            color: #ffc107; /* Gold color for name */
+            display: block;
+            margin-bottom: 8px;
+            font-size: 18px;
+            text-transform: uppercase;
+        }
+
+        .footer-desig {
+            font-size: 14px;
+            color: #ced4da;
+            display: block;
+        }
+
+        /* Image for Q8 */
+        .q-image {
+            max-width: 150px;
+            display: block;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+        }
+
+        /* Language Switching Logic */
+        .te { display: none; }
+        body.telugu-mode .en { display: none; }
+        body.telugu-mode .te { display: block; }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="controls">
+        <button class="lang-btn" onclick="toggleLanguage()" id="langBtn">Switch to Telugu</button>
+    </div>
+
+    <header>
+        <h1>
+            <span class="en">Biology - Multiple Choice Questions</span>
+            <span class="te">జీవశాస్త్రం - బహుళ ఐచ్ఛిక ప్రశ్నలు</span>
+        </h1>
+        <div class="sub-header">Class: 10th | Nutrition (పోషణ)</div>
+    </header>
+
+    <div class="section-title">
+        <span class="en">Choose the correct answer</span>
+        <span class="te">సరైన సమాధానాన్ని ఎంచుకోండి</span>
+    </div>
+
+    <div class="qa-container">
+        <div class="question" onclick="toggleAnswer(this)">
+            <div>
+                <span class="en">1. The digestive juice without enzymes is:</span>
+                <span class="te">1. ఎంజైమ్‍లు లేని జీర్ణ రసం ఏది?</span>
+                <ul class="options-list">
+                    <li>A) Pancreatic juice</li>
+                    <li>B) Bile juice</li>
+                    <li>C) Gastric juice</li>
+                    <li>D) Intestinal juice</li>
+                </ul>
+            </div>
+        </div>
+        <div class="answer">
+            <div class="answer-content">
+                <span class="correct-opt">
+                    <span class="en">Answer: B) Bile juice</span>
+                    <span class="te">జవాబు: B) పైత్యరసం (Bile juice)</span>
+                </span>
+                <div class="explanation">
+                    <span class="en"><strong>Explanation:</strong> Bile juice is secreted by the liver. It does not contain any enzymes but contains bile salts which help in the emulsification of fats.</span>
+                    <span class="te"><strong>వివరణ:</strong> పైత్యరసం కాలేయం నుండి విడుదలవుతుంది. ఇందులో ఎటువంటి ఎంజైమ్‍లు ఉండవు, కానీ కొవ్వులను ఎమల్సీకరణం (Emulsification) చేయడానికి పైత్యరస లవణాలు ఉంటాయి.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="qa-container">
+        <div class="question" onclick="toggleAnswer(this)">
+            <div>
+                <span class="en">2. The vitamin that helps for Blood coagulation:</span>
+                <span class="te">2. రక్తం గడ్డకట్టడానికి సహాయపడే విటమిన్:</span>
+                <ul class="options-list">
+                    <li>A) Retinol</li>
+                    <li>B) Calciferol</li>
+                    <li>C) Phylloquinone</li>
+                    <li>D) Tocoferol</li>
+                </ul>
+            </div>
+        </div>
+        <div class="answer">
+            <div class="answer-content">
+                <span class="correct-opt">
+                    <span class="en">Answer: C) Phylloquinone</span>
+                    <span class="te">జవాబు: C) ఫైలోక్వినోన్ (Vitamin K)</span>
+                </span>
+                <div class="explanation">
+                    <span class="en"><strong>Explanation:</strong> Phylloquinone is Vitamin K. It produces Prothrombin which is essential for the clotting of blood.</span>
+                    <span class="te"><strong>వివరణ:</strong> ఫైలోక్వినోన్ అనేది విటమిన్ K. ఇది రక్తం గడ్డకట్టడానికి అవసరమైన ప్రోత్రాంబిన్ అనే పదార్థాన్ని ఉత్పత్తి చేస్తుంది.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="qa-container">
+        <div class="question" onclick="toggleAnswer(this)">
+            <div>
+                <span class="en">3. Choose the correct statement related to an experiment which proves that CO₂ is necessary for photosynthesis.</span>
+                <span class="te">3. కిరణజన్య సంయోగక్రియకు CO₂ అవసరమని నిరూపించే ప్రయోగానికి సంబంధించిన సరైన వాక్యం:</span>
+                <ul class="options-list">
+                    <li>A) Potassium hydroxide releases carbon dioxide</li>
+                    <li>B) Potassium hydroxide absorbs water</li>
+                    <li>C) Potassium hydroxide absorbs light</li>
+                    <li>D) Potassium hydroxide absorbs carbon dioxide</li>
+                </ul>
+            </div>
+        </div>
+        <div class="answer">
+            <div class="answer-content">
+                <span class="correct-opt">
+                    <span class="en">Answer: D) Potassium hydroxide absorbs carbon dioxide</span>
+                    <span class="te">జవాబు: D) పొటాషియం హైడ్రాక్సైడ్ కార్బన్ డై ఆక్సైడ్ ను పీల్చుకుంటుంది</span>
+                </span>
+                <div class="explanation">
+                    <span class="en"><strong>Explanation:</strong> In Mohl's half-leaf experiment, KOH is taken in the bottle to absorb all the CO₂ present inside, creating a CO₂-free environment to test the leaf.</span>
+                    <span class="te"><strong>వివరణ:</strong> మోల్స్ అర్ధ పత్ర ప్రయోగంలో, సీసాలో ఉన్న కార్బన్ డై ఆక్సైడ్ మొత్తాన్ని పీల్చుకోవడానికి KOH (పొటాషియం హైడ్రాక్సైడ్) ను ఉపయోగిస్తారు.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="qa-container">
+        <div class="question" onclick="toggleAnswer(this)">
+            <div>
+                <span class="en">4. The release of O₂ from water molecule in the presence of sunlight by activated chlorophyll was denoted by:</span>
+                <span class="te">4. సూర్యకాంతి సమక్షంలో ఉత్తేజిత పత్రహరితం ద్వారా నీటి అణువు విచ్ఛిన్నం చెంది O₂ విడుదల కావడాన్ని ఏమంటారు?</span>
+                <ul class="options-list">
+                    <li>A) Hill's reaction</li>
+                    <li>B) Electrolysis</li>
+                    <li>C) Photolysis</li>
+                    <li>D) A and C</li>
+                </ul>
+            </div>
+        </div>
+        <div class="answer">
+            <div class="answer-content">
+                <span class="correct-opt">
+                    <span class="en">Answer: D) A and C</span>
+                    <span class="te">జవాబు: D) A మరియు C</span>
+                </span>
+                <div class="explanation">
+                    <span class="en"><strong>Explanation:</strong> This reaction was discovered by Robert Hill, hence called 'Hill's Reaction'. The process of splitting water by light is called 'Photolysis' (Photo=Light, Lysis=Breaking).</span>
+                    <span class="te"><strong>వివరణ:</strong> ఈ చర్యను రాబర్ట్ హిల్ కనుగొన్నారు కాబట్టి దీనిని 'హిల్స్ చర్య' అంటారు. కాంతి ద్వారా నీరు విచ్ఛిన్నం కావడాన్ని 'కాంతి విశ్లేషణ' (Photolysis) అంటారు. కాబట్టి రెండు పేర్లూ సరైనవే.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="qa-container">
+        <div class="question" onclick="toggleAnswer(this)">
+            <div>
+                <span class="en">5. Choose the incorrect pair:</span>
+                <span class="te">5. సరికాని జతను గుర్తించండి:</span>
+                <ul class="options-list">
+                    <li>A) Calciferol - Rickets</li>
+                    <li>B) Pyridoxine - Anaemia</li>
+                    <li>C) Thiamin - Beri beri</li>
+                    <li>D) Niacin - Glossitis</li>
+                </ul>
+            </div>
+        </div>
+        <div class="answer">
+            <div class="answer-content">
+                <span class="correct-opt">
+                    <span class="en">Answer: D) Niacin - Glossitis</span>
+                    <span class="te">జవాబు: D) నియాసిన్ - గ్లాసైటిస్</span>
+                </span>
+                <div class="explanation">
+                    <span class="en"><strong>Explanation:</strong> Deficiency of Niacin causes 'Pellagra'. Glossitis is caused by the deficiency of Riboflavin (B2).</span>
+                    <span class="te"><strong>వివరణ:</strong> నియాసిన్ లోపం వల్ల 'పెల్లగ్రా' వ్యాధి వస్తుంది. గ్లాసైటిస్ అనేది రైబోఫ్లేవిన్ (B2) లోపం వల్ల వస్తుంది. మిగతా జతలన్నీ సరైనవే.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="qa-container">
+        <div class="question" onclick="toggleAnswer(this)">
+            <div>
+                <span class="en">6. Choose the odd one regarding enzymes:</span>
+                <span class="te">6. ఎంజైమ్‍ల పరంగా భిన్నమైన దానిని గుర్తించండి:</span>
+                <ul class="options-list">
+                    <li>A) Gastric juice</li>
+                    <li>B) Bile</li>
+                    <li>C) Pancreatic juice</li>
+                    <li>D) Intestinal juice</li>
+                </ul>
+            </div>
+        </div>
+        <div class="answer">
+            <div class="answer-content">
+                <span class="correct-opt">
+                    <span class="en">Answer: B) Bile</span>
+                    <span class="te">జవాబు: B) పైత్యరసం (Bile)</span>
+                </span>
+                <div class="explanation">
+                    <span class="en"><strong>Explanation:</strong> Gastric juice (Pepsin), Pancreatic juice (Trypsin, Lipase), and Intestinal juice (Peptidases) all contain digestive enzymes. Bile juice is the only one without enzymes.</span>
+                    <span class="te"><strong>వివరణ:</strong> జఠర రసం, క్లోమ రసం మరియు ఆంత్ర రసాలలో ఎంజైమ్‍లు ఉంటాయి. కానీ పైత్యరసంలో ఎంజైమ్‍లు ఉండవు.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="qa-container">
+        <div class="question" onclick="toggleAnswer(this)">
+            <div>
+                <span class="en">7. Arrange the parts of human digestive system in the sequential order:</span>
+                <span class="te">7. మానవ జీర్ణవ్యవస్థ భాగాలను వరుస క్రమంలో అమర్చండి:</span>
+                <div style="font-size:14px; margin:5px 0;">
+                    i) Buccal cavity ii) Duodenum iii) Large intestine iv) Stomach
+                    v) Small intestine vi) Pharynx vii) Oesophagus
+                </div>
+                <ul class="options-list">
+                    <li>A) i, ii, iii, iv, v, vi, vii</li>
+                    <li>B) vii, vi, v, iv, iii, ii, i</li>
+                    <li>C) i, vi, vii, iv, ii, v, iii</li>
+                    <li>D) i, vii, vi, iv, ii, v, iii</li>
+                </ul>
+            </div>
+        </div>
+        <div class="answer">
+            <div class="answer-content">
+                <span class="correct-opt">
+                    <span class="en">Answer: C) i, vi, vii, iv, ii, v, iii</span>
+                    <span class="te">జవాబు: C) i, vi, vii, iv, ii, v, iii</span>
+                </span>
+                <div class="explanation">
+                    <span class="en"><strong>Explanation:</strong> Correct Order: Buccal cavity → Pharynx → Oesophagus → Stomach → Duodenum → Small Intestine → Large Intestine.</span>
+                    <span class="te"><strong>వివరణ:</strong> సరైన క్రమం: ఆస్యకుహరం → గ్రసని → ఆహారవాహిక → జీర్ణాశయం → ఆంత్రమూలం → చిన్నపేగు → పెద్దపేగు.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="qa-container">
+        <div class="question" onclick="toggleAnswer(this)">
+            <div>
+                <span class="en">8. Identify the disease the boy shown in the picture is suffering from:</span>
+                <span class="te">8. ఈ చిత్రంలోని బాలుడు ఏ వ్యాధితో బాధపడుతున్నాడో గుర్తించండి:</span>
+                <img src="https://placehold.co/100x100/e0e0e0/333?text=Boy+Pic" class="q-image" alt="Disease Pic">
+                <ul class="options-list">
+                    <li>A) Kwashiorkor</li>
+                    <li>B) Marasmus</li>
+                    <li>C) Obesity</li>
+                    <li>D) Pellagra</li>
+                </ul>
+            </div>
+        </div>
+        <div class="answer">
+            <div class="answer-content">
+                <span class="correct-opt">
+                    <span class="en">Answer: A) Kwashiorkor</span>
+                    <span class="te">జవాబు: A) క్వాషియోర్కర్</span>
+                </span>
+                <div class="explanation">
+                    <span class="en"><strong>Explanation:</strong> The child has a swollen belly (edema), which is a classic symptom of Kwashiorkor caused by Protein deficiency. Marasmus results in a lean and weak body.</span>
+                    <span class="te"><strong>వివరణ:</strong> ప్రోటీన్ లోపం వల్ల శరీరంలో నీరు చేరి కడుపు ఉబ్బినట్లుగా (Edema) ఉండటం క్వాషియోర్కర్ లక్షణం. మెరాస్మస్ లో శరీరం పూర్తిగా శుష్కించిపోతుంది.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <span class="footer-name">A MUNINDER RAJU</span>
+    <span class="footer-desig">GHM, ZPHS CHINCHOLI B, Nirmal Dist</span>
+</footer>
+
+<script>
+    function toggleAnswer(element) {
+        element.classList.toggle('active');
+        var answer = element.nextElementSibling;
+        if (answer.style.maxHeight) {
+            answer.style.maxHeight = null;
+        } else {
+            answer.style.maxHeight = answer.scrollHeight + "px";
+        }
+    }
+
+    function toggleLanguage() {
+        var body = document.body;
+        var btn = document.getElementById('langBtn');
+        body.classList.toggle('telugu-mode');
+
+        if (body.classList.contains('telugu-mode')) {
+            btn.innerText = "Switch to English";
+        } else {
+            btn.innerText = "Switch to Telugu";
+        }
+        
+        var activeQuestions = document.querySelectorAll('.question.active');
+        activeQuestions.forEach(function(q) {
+            var answer = q.nextElementSibling;
+            answer.style.maxHeight = answer.scrollHeight + "px";
+        });
+    }
+</script>
+
+</body>
+</html>
